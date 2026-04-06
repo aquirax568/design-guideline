@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>デザインガイドライン</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;800&family=Zen+Antique+Soft&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink:  #FF1E6D;
+    --blue:  #0066FF;
+    --gold:  #FFE000;
+    --white: #ffffff;
+    --dark:  #1e1e1e;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    background: #f0eeeb;
+    color: #222;
+    padding: 36px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .page-sub { font-size: 11px; color: #999; margin-bottom: 48px; letter-spacing: 0.08em; }
+
+  .sec { margin-bottom: 48px; }
+  .sec-title {
+    font-size: 13px; font-weight: 800; letter-spacing: 0.05em;
+    color: #222;
+    border-bottom: 2px solid #222;
+    padding-bottom: 8px; margin-bottom: 18px;
+  }
+
+  /* カード */
+  .card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    margin-bottom: 12px;
+  }
+  .card-head {
+    padding: 11px 16px;
+    font-size: 12px; font-weight: 700; color: white;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card-body {
+    padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .card-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 11px; color: #555; line-height: 1.7;
+  }
+  .card-row b { color: #333; }
+  .dot-label {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; color: #555;
+  }
+  .dot {
+    width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0;
+  }
+
+  /* カラースウォッチ */
+  .swatch-row {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 10px;
+  }
+  .swatch-item { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .swatch {
+    width: 100%; aspect-ratio: 1;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .swatch-name { font-size: 9px; font-weight: 700; color: #666; text-align: center; }
+  .swatch-hex  { font-size: 8px; color: #aaa; font-family: monospace; }
+  .swatch-use  { font-size: 8px; color: #999; text-align: center; line-height: 1.4; }
+
+  /* フォントプレビュー */
+  .font-row {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .font-item {
+    background: white; border-radius: 12px; padding: 14px 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    display: grid; grid-template-columns: 100px 1fr;
+    gap: 12px; align-items: center;
+  }
+  .font-meta { font-size: 10px; color: #aaa; line-height: 1.6; }
+  .font-meta b { color: #555; font-size: 11px; }
+  .font-preview { font-size: 16px; }
+
+  /* バナープレビュー */
+  .banner-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .banner {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 14px; border-radius: 10px;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 12px; font-weight: 700; color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .icon-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.6); }
+
+  /* 動画レイアウト図 */
+  .layout-fig {
+    width: 180px;
+    aspect-ratio: 9/16;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.14);
+    background: linear-gradient(170deg, #c8bfa8, #b0a888);
+    margin: 0 auto;
+  }
+  .lf-banner {
+    position: absolute; top: 5%; left: 4%;
+    background: #F03878;
+    padding: 5px 12px; border-radius: 9px;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 9px; font-weight: 700; color: white;
+  }
+  .lf-ono {
+    position: absolute; top: 28%; left: 0; right: 0;
+    text-align: center;
+    font-family: 'Dela Gothic One', cursive;
+    font-size: 20px; color: #F03878;
+    -webkit-text-stroke: 1.5px white; paint-order: stroke fill;
+    filter: drop-shadow(1px 2px 0 rgba(0,0,0,0.2));
+  }
+  .lf-caption {
+    position: absolute; top: 50%; left: 0; right: 0;
+    transform: translateY(-50%);
+    text-align: center;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 12px; font-weight: 700; color: white;
+    text-shadow: 0 1px 5px rgba(0,0,0,0.45);
+    line-height: 1.5; padding: 0 8%;
+  }
+  .lf-sub {
+    position: absolute; bottom: 33%; left: 0; right: 0;
+    background: rgba(20,20,20,0.30);
+    padding: 5px 8px;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 7px; color: white; text-align: center; line-height: 1.6;
+  }
+  .lf-label {
+    position: absolute;
+    font-size: 7px; font-weight: 700; color: rgba(255,255,255,0.5);
+    background: rgba(0,0,0,0.3); padding: 1px 5px; border-radius: 3px;
+  }
+
+  /* サムネプレビュー */
+  .thumb-fig {
+    width: 160px;
+    aspect-ratio: 9/16;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.16);
+    background: linear-gradient(170deg, #4a3828, #2a1808);
+    margin: 0 auto;
+  }
+  .tf-text {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 55%;
+    background: linear-gradient(to bottom, rgba(10,10,10,0) 0%, rgba(10,10,10,0.55) 20%, rgba(10,10,10,0.78) 100%);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 7%; gap: 4px;
+  }
+  .tf-title {
+    font-family: 'Zen Antique Soft', serif;
+    font-size: 20px; font-weight: 800; color: white; line-height: 1.3;
+    text-shadow: 0 2px 16px rgba(0,0,0,0.85), 0 0 32px rgba(0,0,0,0.6);
+    -webkit-text-stroke: 0.8px rgba(0,0,0,0.5); paint-order: stroke fill;
+  }
+  .tf-title .kp {
+    color: #FF8DC0;
+    text-shadow: 0 2px 14px rgba(180,20,60,0.7), 0 0 28px rgba(0,0,0,0.6);
+    -webkit-text-stroke: 0.8px rgba(100,0,30,0.4);
+  }
+  .tf-title .kb {
+    color: #7ECEF4;
+    text-shadow: 0 2px 14px rgba(20,80,160,0.7), 0 0 28px rgba(0,0,0,0.6);
+    -webkit-text-stroke: 0.8px rgba(0,40,100,0.4);
+  }
+  .tf-sub {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 8px; font-weight: 800; color: rgba(255,255,255,0.42);
+  }
+
+  /* タブナビ */
+  .tab-nav {
+    display: flex; gap: 8px;
+    margin-bottom: 32px;
+    border-bottom: 2px solid #e2e2de;
+    padding-bottom: 0;
+  }
+  .tab-btn {
+    padding: 10px 22px;
+    border: none; background: none;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: #aaa; cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    border-radius: 4px 4px 0 0;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { color: #555; background: #f5f5f0; }
+  .tab-btn.active { color: #FF1E6D; border-bottom-color: #FF1E6D; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  code {
+    font-size: 10px; background: #f5f5f0; padding: 2px 7px;
+    border-radius: 4px; color: #555; font-family: monospace;
+    display: inline-block; margin-top: 2px;
+  }
+
+  /* タブナビゲーション */
+  .tab-nav {
+    display: flex; gap: 4px; margin-bottom: 32px;
+    border-bottom: 2px solid #e0ddd8;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 10px 20px; border: none; background: none;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 12px; font-weight: 700; color: #aaa;
+    cursor: pointer; border-bottom: 3px solid transparent;
+    margin-bottom: -2px; transition: all 0.2s;
+    border-radius: 6px 6px 0 0;
+  }
+  .tab-btn:hover { color: #555; background: #f5f3f0; }
+  .tab-btn.active { color: #FF1E6D; border-bottom-color: #FF1E6D; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+</style>
+</head>
+<body>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('design')">🎨 デザインガイドライン</button>
+  <button class="tab-btn" onclick="showTab('assets')">📦 CapCut共有素材</button>
+  <button class="tab-btn" onclick="showTab('task')">📋 作業指示書</button>
+  <button class="tab-btn" onclick="showTab('tips')">⚡ 作業のコツ</button>
+</div>
+
+<div class="tab-content active" id="tab-design">
+<h1>デザインガイドライン</h1>
+
+
+
+<!-- ① カラー -->
+<div class="sec">
+  <div class="sec-title">① カラーパレット</div>
+  <div class="swatch-row">
+    <div class="swatch-item">
+      <div class="swatch" style="background:#FF1E6D;"></div>
+      <div class="swatch-name">ポジティブ</div>
+      <div class="swatch-hex">#FF1E6D</div>
+      <div class="swatch-use">力が入る・強い・施術後</div>
+    </div>
+    <div class="swatch-item">
+      <div class="swatch" style="background:#0066FF;"></div>
+      <div class="swatch-name">ネガティブ</div>
+      <div class="swatch-hex">#0066FF</div>
+      <div class="swatch-use">力が抜ける・弱い・施術前</div>
+    </div>
+    <div class="swatch-item">
+      <div class="swatch" style="background:#FFA020;"></div>
+      <div class="swatch-name">中立①</div>
+      <div class="swatch-hex">#FFA020</div>
+      <div class="swatch-use">施術中・調整中・説明</div>
+    </div>
+    <div class="swatch-item">
+      <div class="swatch" style="background:#00C878;"></div>
+      <div class="swatch-name">中立②</div>
+      <div class="swatch-hex">#00C878</div>
+      <div class="swatch-use">浄化・調整中・動画色味に合わせて</div>
+    </div>
+    <div class="swatch-item">
+      <div class="swatch" style="background:#FFE000;"></div>
+      <div class="swatch-name">中立③ イエロー</div>
+      <div class="swatch-hex">#FFE000</div>
+      <div class="swatch-use">発見・エネルギー・概念ワード</div>
+    </div>
+    <div class="swatch-item">
+      <div class="swatch" style="background:#E8005A;"></div>
+      <div class="swatch-name">オノマトペ赤</div>
+      <div class="swatch-hex">#E8005A</div>
+      <div class="swatch-use">ポジ・瞬発力（Dela Gothic）</div>
+    </div>
+    <div class="swatch-item">
+      <div class="swatch" style="background:#0055C8;"></div>
+      <div class="swatch-name">オノマトペ青</div>
+      <div class="swatch-hex">#0055C8</div>
+      <div class="swatch-use">ネガ・瞬発力（Dela Gothic）</div>
+    </div>
+    <div class="swatch-item">
+      <div class="swatch" style="background:#1e1e1e;"></div>
+      <div class="swatch-name">ベース暗</div>
+      <div class="swatch-hex">#1E1E1E</div>
+      <div class="swatch-use">補足テキスト帯背景</div>
+    </div>
+    <div class="swatch-item">
+      <div class="swatch" style="background:#ffffff; border:1px solid #eee;"></div>
+      <div class="swatch-name">ベース白</div>
+      <div class="swatch-hex">#FFFFFF</div>
+      <div class="swatch-use">全テキスト基本色・縁</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ② フォント -->
+<div class="sec">
+  <div class="sec-title">② フォント使い分け</div>
+  <div style="background:#f5f5f0;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:10px;color:#888;line-height:1.8;">
+    ✦ バナー・キャプション・補足テキストは<b style="color:#444;">Zen Maru Gothic（丸ゴシック）で統一</b><br>
+    ✦ サムネイルのキーワードのみ<b style="color:#444;">Zen Antique Soft（明朝体）</b>を使用して対比・メリハリを出す<br>
+    　配置・サイズ・色・背景の違いで役割を差別化。フォント統一で柔らかく親しみやすい世界観を一貫させる。
+  </div>
+  <div class="font-row">
+    <div class="font-item">
+      <div class="font-meta"><b>バナー・キャプション・補足テキスト</b><br>Zen Maru Gothic<br>700〜800 / 白文字・カラー文字</div>
+      <div class="font-preview" style="font-family:'Zen Maru Gothic';font-weight:700;">でこんぐらい耐えられる</div>
+    </div>
+    <div class="font-item">
+      <div class="font-meta"><b>サムネイルキーワード（明朝）</b><br>Zen Antique Soft<br>白文字＋ストロークカラー</div>
+      <div class="font-preview" style="
+        font-family:'Zen Antique Soft';
+        font-size:22px;
+        background:#ffffff;
+        border-radius:8px;
+        padding:10px 16px;
+        display:flex; gap:16px; align-items:center; flex-wrap:wrap;
+      ">
+        <span style="color:white;-webkit-text-stroke:0.8px #000;paint-order:stroke fill;text-shadow:0 2px 8px rgba(0,0,0,0.9);">エネルギー強い</span>
+        <span style="color:white;-webkit-text-stroke:2.5px #FF1E6D;paint-order:stroke fill;text-shadow:0 2px 8px rgba(0,0,0,0.9);">身体</span>
+        <span style="color:white;-webkit-text-stroke:2.5px #0066FF;paint-order:stroke fill;text-shadow:0 2px 8px rgba(0,0,0,0.9);">弱い</span>
+        <span style="color:white;-webkit-text-stroke:2.5px #FFA020;paint-order:stroke fill;text-shadow:0 2px 8px rgba(0,0,0,0.9);">楽器</span>
+        <span style="color:white;-webkit-text-stroke:2.5px #00C878;paint-order:stroke fill;text-shadow:0 2px 8px rgba(0,0,0,0.9);">食べ物</span>
+      </div>
+    </div>
+    <div class="font-item">
+      <div class="font-meta"><b>オノマトペのみ別フォント</b><br>Dela Gothic One<br>ポジ赤 #E8005A・ネガ青 #0055C8</div>
+      <div class="font-preview" style="font-family:'Dela Gothic One';font-size:20px;color:#E8005A;">バキバキっ</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ③ サムネイル -->
+<div class="sec">
+  <div class="sec-title">③ サムネイル フォーマット</div>
+  <div style="display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;">
+    <div class="thumb-fig">
+      <div class="tf-text">
+        <div class="tf-sub">〜エネルギー検証〜</div>
+        <div class="tf-title">
+          <span style="font-size:17px;">人に合う<span class="kp">強い塩</span></span><br>
+          <span style="font-size:12px;color:rgba(255,255,255,0.4);font-family:'Zen Maru Gothic';">vs</span><br>
+          <span style="font-size:17px;">合わない<span class="kb">弱い塩</span></span>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:10px;">
+      <div class="card">
+        <div class="card-head" style="background:#333;">サムネイル ルール</div>
+        <div class="card-body">
+          <div class="card-row"><b>背景</b>　半透明オーバーレイ　シャドウ色 <code>#2f2f2f</code>・不透明度40%・不鮮明さ25</div>
+          <div class="card-row"><b>タイトルフォント</b>　Zen Antique Soft 800　縦横比1:1（標準）</div>
+          <div class="card-row"><b>文字色</b>　白基本　キーワード1〜2語にカラー</div>
+          <div class="card-row"><b>基本ルール</b>　全テキスト白文字 / シャドウ共通 / ストロークの色だけ変えて4色を表現　← 統一感◎・編集が楽</div>
+          <div class="card-row"><b>ストローク（白文字）</b>　色 <code>#000000</code>・太さ10〜15　← 背景が暗い場合は10、明るい・白っぽい場合は15</div>
+          <div class="card-row"><b>ストローク（ピンク）</b>　色 <code>#FF1E6D</code>・太さ2.5　← 白文字に対してコントラスト◎</div>
+          <div class="card-row"><b>ストローク（イエロー）</b>　色 <code>#FFA020</code>（オレンジゴールド）・太さ2.5　← 白文字とのコントラスト◎</div>
+          <div class="card-row"><b>ストローク（ミント）</b>　色 <code>#00C878</code>（ディープミント）・太さ2.5　← 白文字とのコントラスト◎</div>
+          <div class="card-row"><b>シャドウ</b>　色 <code>#282828</code>・不透明度65%・不鮮明さ20　全文字共通　← blur広すぎると滲むので20以下推奨</div>
+          <div class="card-row"><b>キーワード色の意味</b>　ポジ・ネガではなく「注目ワード」として使用</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head" style="background:#555;">キーワードカラー</div>
+        <div class="card-body">
+          <div class="dot-label"><div class="dot" style="background:#FF1E6D;"></div>ピンク #FF1E6D　ポジティブ・驚き / 身体への施術</div>
+          <div class="dot-label"><div class="dot" style="background:#0066FF;"></div>ブルー #0066FF　ネガティブ・疑問 / 感情への施術（トラウマ等）</div>
+          <div class="dot-label"><div class="dot" style="background:#FFA020;"></div>オレンジゴールド #FFA020　発見・驚き / 物への施術（楽器・アクセサリー等）</div>
+          <div class="dot-label"><div class="dot" style="background:#00C878;"></div>ミント #00C878　浄化・癒し / 食べ物への施術</div>
+          <div class="dot-label"><div class="dot" style="background:#FFE000;"></div>イエロー #FFE000　エネルギー・概念ワード（バナー等）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ④ 動画レイアウト -->
+<div class="sec">
+  <div class="sec-title">④ 動画フォーマット レイアウト</div>
+  <div style="display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;">
+    <div class="layout-fig">
+      <div class="lf-banner">施術後の検査</div>
+      <div class="lf-ono">バキバキっ</div>
+      <div class="lf-caption">
+        でこんぐらい<br>
+        <span style="color:#FF1E6D;font-family:'Zen Antique Soft';font-size:15px;-webkit-text-stroke:1px white;paint-order:stroke fill;">耐えられる！</span>
+      </div>
+      <div class="lf-sub">体軸でもその強さに差が出ます</div>
+      <!-- 位置ラベル -->
+      <div class="lf-label" style="top:5%;right:4%;">① バナー</div>
+      <div class="lf-label" style="top:26%;right:4%;">② オノマトペ</div>
+      <div class="lf-label" style="top:48%;right:4%;">③ キャプション</div>
+      <div class="lf-label" style="bottom:35%;right:4%;">④ 補足帯</div>
+    </div>
+    <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:10px;">
+      <div class="card">
+        <div class="card-body">
+          <div class="card-row">① <b>左上バナー</b>　上部5%・左端　シーン色で塗り替え</div>
+          <div class="card-row">② <b>オノマトペ</b>　上から約28%　キャプションの1.5倍サイズ　白縁あり　必要シーンのみ</div>
+          <div class="card-row">③ <b>キャプション</b>　垂直中央　感情強調はZen Antique Soft＋カラー＋白縁</div>
+          <div class="card-row">④ <b>補足テキスト帯</b>　下から33%　画面幅いっぱい　rgba(20,20,20, 0.30)</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head" style="background:#FF1E6D;">バナー カラー対応</div>
+        <div class="card-body">
+          <div class="dot-label"><div class="dot" style="background:#0066FF;"></div>施術前の検査　#0066FF</div>
+          <div class="dot-label"><div class="dot" style="background:#FFE000;"></div>エネルギー調整中　#FFE000</div>
+          <div class="dot-label"><div class="dot" style="background:#FF1E6D;"></div>施術後の検査　#FF1E6D</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ⑤ CapCut設定メモ -->
+<div class="sec">
+  <div class="sec-title">⑤ CapCut 設定メモ</div>
+  <div class="card">
+    <div class="card-body">
+      <div class="card-row"><b>フォント読み込み</b>　Google Fontsから.ttfをダウンロード → CapCutのマイフォントから追加</div>
+      <div class="card-row"><b>オノマトペフォント</b>　Dela Gothic One　← 通常キャプション・タイトルとは別フォント</div>
+      <div class="card-row"><b>オノマトペ赤（ポジ）</b>　<code>#E8005A</code>　力が入る・強い・バキバキ系　フォントが太いためワントーン優しく　1〜2秒表示</div>
+      <div class="card-row"><b>オノマトペ青（ネガ）</b>　<code>#0055C8</code>　力が抜ける・弱い・フワッ系　フォントが太いためワントーン優しく　1〜2秒表示</div>
+      <div class="card-row"><b>オノマトペ色の注意</b>　背景色との兼ね合いで都度判断。海・空など青系背景では青オノマトペは避け赤を選ぶ</div>
+      <div class="card-row"><b>バナー背景</b>　テキスト → スタイル → 背景（ハイライト）→ 角丸最大 → 色をカラーコードで設定</div>
+      <div class="card-row"><b>白縁（アウトライン）</b>　テキスト → スタイル → アウトライン → 白・太さ2〜3</div>
+      <div class="card-row"><b>テキストシャドウ</b>　テキスト → スタイル → シャドウ → 黒・ぼかし広め・透明度70%前後</div>
+      <div class="card-row"><b>補足テキスト帯</b>　テキスト → 背景（ハイライト）→ 角丸0 → 幅を画面いっぱいに → 色 <code>#2f2f2f</code>・不透明度25%　← 写真の空気感を壊さない薄さ</div>
+      <div class="card-row"><b>補足テキスト帯の役割</b>　会話キャプションと明確に差別化するために使用。テーマ・説明・問いかけなど「動画の中身」を示すテキストに適用</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /tab-design -->
+
+<!-- CapCut共有素材タブ -->
+<div id="tab-assets" class="tab-content">
+<h1>CapCut 共有素材</h1>
+
+<div class="sec">
+  <div class="sec-title">📌 はじめに確認してください</div>
+  <div class="card">
+    <div class="card-head" style="background:#FF1E6D;">ブランドキット・共有スペース</div>
+    <div class="card-body">
+      <div class="card-row"><b>場所</b>　CapCut → テキスト → 自分の素材 → <b>共有スペース</b></div>
+      <div class="card-row"><b>① フォント</b>　Zen Maru Gothic・Zen Antique Soft・Dela Gothic One がすでに登録済み。自分でインストール不要</div>
+      <div class="card-row"><b>② カラー</b>　共有スペースのカラーに11色登録済み。テキスト色を変更する際はここから選ぶ</div>
+      <div class="card-row"><b>③ テキストプリセット</b>　キャプション・バナー・オノマトペ・明朝体強調などが保存済み。ワンクリックで呼び出し可能</div>
+      <div class="card-row"><b>④ サウンド（BGM）</b>　楽曲から随時共有予定</div>
+      <div class="card-row" style="color:#FF1E6D;font-weight:700;">→ 毎回ゼロから設定不要！まず共有スペースのプリセットから呼び出してください</div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-title">📁 個人アカウントにブックマークが必要な素材</div>
+  <div class="card">
+    <div class="card-head" style="background:#333;">ブランドキットで共有できないもの</div>
+    <div class="card-body">
+      <div class="card-row">サウンドエフェクト・トランジション・エフェクトは個人アカウントのお気に入りに紐付くため直接共有できません</div>
+      <div class="card-row"><b>対応方法</b>　これらを設定済みのテンプレートプロジェクトを共有します。そのプロジェクトを開いて、使いたい素材を自分のアカウントにブックマーク登録してください</div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-title">🎬 テキストアニメーション一覧</div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;">
+    <div class="card" style="flex:1;min-width:200px;">
+      <div class="card-head" style="background:#FFA020;">イン（16種）</div>
+      <div class="card-body" style="gap:5px;">
+        <div class="card-row">地平線シャイン / ミニズーム / リープイン</div>
+        <div class="card-row">ぼんやりズーム / スライド上昇 / 高速落下</div>
+        <div class="card-row">ウェーブイン / チーキーバウンス / 小ジャンプ</div>
+        <div class="card-row">プロジェクションスライム / フリップとジャンプ</div>
+        <div class="card-row">波状イン / ドロップ&リバウンド / 雪の羽ばたき</div>
+        <div class="card-row">電灯 / 右にぼかしII</div>
+      </div>
+    </div>
+    <div class="card" style="flex:1;min-width:200px;">
+      <div class="card-head" style="background:#FFA020;">ループ（14種）</div>
+      <div class="card-body" style="gap:5px;">
+        <div class="card-row">スローラン / 震動 / スーパーウェーブ２</div>
+        <div class="card-row">浮かぶ / ウェーブ２ / 引き離す</div>
+        <div class="card-row">弾幕２ / 激しい振動３ / プールスイム</div>
+        <div class="card-row">揺れる / 激しい振動２ / グラグラ</div>
+        <div class="card-row">ウェーブ / スーパーブ２</div>
+      </div>
+    </div>
+    <div class="card" style="flex:1;min-width:200px;">
+      <div class="card-head" style="background:#888;">アウト</div>
+      <div class="card-body">
+        <div class="card-row">使用しない</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /tab-assets -->
+
+<!-- 作業指示タブ -->
+<div id="tab-task" class="tab-content">
+<h1>作業指示書</h1>
+
+<!-- 担当範囲 -->
+<div class="sec">
+  <div class="sec-title">担当範囲</div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;">
+    <div class="card" style="flex:1;min-width:220px;">
+      <div class="card-head" style="background:#888;">📷 AKIRAの担当（ノータッチでOK）</div>
+      <div class="card-body">
+        <div class="card-row">・動画の撮影</div>
+        <div class="card-row">・粗編集（採用カットのつなぎ合わせ・尺の決定）</div>
+        <div class="card-row">・補足テキスト帯の挿入</div>
+        <div class="card-row">・サムネイル作成</div>
+      </div>
+    </div>
+    <div class="card" style="flex:1;min-width:220px;">
+      <div class="card-head" style="background:#FF1E6D;">✏️ 編集者の担当</div>
+      <div class="card-body">
+        <div class="card-row">・キャプションの挿入</div>
+        <div class="card-row">・バナーの設定</div>
+        <div class="card-row">・オノマトペの挿入</div>
+        <div class="card-row">・効果音の挿入</div>
+        <div class="card-row">・アニメーション・エフェクトの挿入（任意）</div>
+        <div class="card-row">・トランジションの挿入（任意）</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ワークフロー -->
+<div class="sec">
+  <div class="sec-title">🔄 ワークフロー</div>
+  <div class="card">
+    <div class="card-head" style="background:#333;">素材の受け取り・納品</div>
+    <div class="card-body">
+      <div class="card-row"><b>① 素材受け取り</b>　AKIRAがメディアをクラウドにアップロード・プロジェクト作成と粗編集まで実施</div>
+      <div class="card-row"><b>② 作業開始</b>　CapCutチームスペース内の <b>「編集依頼フォルダ（自分の名前）」</b> にプロジェクトが格納されたらSlackで連絡あり</div>
+      <div class="card-row"><b>③ 編集作業</b>　プロジェクトを開いて編集。メディアの移動・削除は不要</div>
+      <div class="card-row"><b>④ 納品</b>　編集完了後、<b>「編集完了フォルダ（自分の名前）」</b> にプロジェクトを移動してSlackで連絡</div>
+      <div class="card-row"><b>⑤ 連絡手段</b>　業務連絡はすべて <b>Slack</b> で行う</div>
+    </div>
+  </div>
+</div>
+
+<!-- 作業詳細 -->
+<div class="sec">
+  <div class="sec-title">作業詳細</div>
+
+  <div class="card">
+    <div class="card-head" style="background:#333;">① キャプション（必須）</div>
+    <div class="card-body">
+      <div class="card-row"><b>生成方法</b>　CapCutのAI自動キャプション機能を使うと効率的。生成後に手直しする</div>
+      <div class="card-row"><b>文字数</b>　<b>1行15文字以内</b>を目安に。長い場合は適宜分割する</div>
+      <div class="card-row"><b>正確さより読みやすさ優先</b>　例：「そしたらここ蹴ってきてみて」→「ここ蹴ってきて」でOK。聞き取りにくい箇所は意味が伝わる形に整えてよい</div>
+      <div class="card-row"><b>全文書き起こし不要</b>　視聴者に伝わる範囲で省略してよい</div>
+      <div class="card-row"><b>フォント</b>　Zen Maru Gothic 700 / 白文字（共有スペースのプリセット使用）</div>
+      <div class="card-row"><b>強調ワード</b>　Zen Antique Soft / 白文字＋ストロークカラー（デザインガイドライン参照）</div>
+      <div class="card-row"><b>位置</b>　垂直中央あたり</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="background:#333;">② バナー（必須）</div>
+    <div class="card-body">
+      <div class="card-row"><b>配置</b>　画面左上に丸角バナーを配置</div>
+      <div class="card-row"><b>内容</b>　シーンに合わせて「施術前の検査」「エネルギー調整中」「施術後の検査」などを設定</div>
+      <div class="card-row"><b>カラー</b>　デザインガイドラインのバナーカラー対応表を参照</div>
+      <div class="card-row"><b>仮置きOK</b>　動画の内容が分かりにくい場合は仮置きでよい。AKIRAが後で確認・修正します</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="background:#333;">③ オノマトペ（必須）</div>
+    <div class="card-body">
+      <div class="card-row"><b>目的</b>　身体の動き・感覚・エネルギーの変化を表現する場面に挿入</div>
+      <div class="card-row"><b>フォント</b>　Dela Gothic One（共有スペースのプリセット使用）</div>
+      <div class="card-row"><b>表示時間</b>　1〜2秒</div>
+      <div class="card-row"><b>カラー</b>　ポジ系（力が入る・強い）#E8005A / ネガ系（力が抜ける・弱い）#0055C8</div>
+      <div class="card-row"><b>注意</b>　背景が青系の場合は青オノマトペを避け赤を使う</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="background:#555;">④ 効果音（任意）</div>
+    <div class="card-body">
+      <div class="card-row"><b>音量</b>　<b>-10〜-15dB</b> を目安に控えめに設定</div>
+      <div class="card-row"><b>BGM</b>　基本的に入れない</div>
+      <div class="card-row"><b>素材</b>　テンプレートプロジェクトからブックマーク済みのものを使用（CapCut共有素材タブ参照）</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="background:#555;">⑤ アニメーション・エフェクト・トランジション（任意）</div>
+    <div class="card-body">
+      <div class="card-row"><b>方針</b>　良いと思うものがあれば入れてOK。必須ではない</div>
+      <div class="card-row"><b>アニメーション</b>　テキストの出現・消去に自然なアニメを設定。使用可能リストはCapCut共有素材タブ参照</div>
+      <div class="card-row"><b>トランジション</b>　カット間に自然なトランジションを設定</div>
+      <div class="card-row"><b>注意</b>　過剰にならないよう控えめに。世界観はデザインガイドライン参照</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="background:#333;">⑥ 解像度・書き出し設定</div>
+    <div class="card-body">
+      <div class="card-row"><b>解像度</b>　素材は4K。<b>大元の解像度は変更しない</b>（プロキシ使用はOK）</div>
+      <div class="card-row"><b>尺（動画の長さ）</b>　AKIRAが粗編集で決定済み。<b>編集者は変更しない</b></div>
+      <div class="card-row"><b>書き出し</b>　納品はプロジェクトごと「編集完了フォルダ」に移動。書き出しはAKIRAが行う</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /tab-task -->
+
+<!-- 作業のコツタブ -->
+<div id="tab-tips" class="tab-content">
+<h1>作業のコツ</h1>
+
+<!-- ハード環境 -->
+<div class="sec">
+  <div class="sec-title">🖥 ハード環境</div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;">
+    <div class="card" style="flex:1;min-width:220px;">
+      <div class="card-head" style="background:#333;">ディスプレイ</div>
+      <div class="card-body">
+        <div class="card-row"><b>大画面推奨</b>　タイムラインとプレビューを同時に見るため大きいほど快適</div>
+        <div class="card-row"><b>外付けディスプレイ</b>　メインにプレビュー、サブにタイムライン・パネルを表示すると作業効率が大幅アップ</div>
+      </div>
+    </div>
+    <div class="card" style="flex:1;min-width:220px;">
+      <div class="card-head" style="background:#333;">マウス</div>
+      <div class="card-body">
+        <div class="card-row"><b>スクロールホイール付きマウスを使用</b>　トラックパッドよりタイムラインの操作精度が高く、ズーム・スクロールが快適</div>
+        <div class="card-row"><b>多ボタンマウス</b>　よく使うショートカットを割り当てると更に時短になる</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- キャプション作業のコツ -->
+<div class="sec">
+  <div class="sec-title">💬 キャプション作業のコツ</div>
+  <div class="card">
+    <div class="card-head" style="background:#FF1E6D;">AI自動キャプションの使い方</div>
+    <div class="card-body">
+      <div class="card-row"><b>手順</b>　テキスト → 自動キャプション → 言語「日本語」を選択 → 生成</div>
+      <div class="card-row"><b>生成後の手直し</b>　誤認識・読みにくい箇所を修正。正確さより読みやすさ優先</div>
+      <div class="card-row"><b>一括スタイル変更</b>　生成されたキャプションを全選択してフォント・色を一括変更できる</div>
+      <div class="card-row"><b>省略のコツ</b>　「えー」「あのー」などの口癖・フィラーワードは積極的に省いてOK</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head" style="background:#FFA020;">属性のコピー＆ペースト（必須テク）</div>
+    <div class="card-body">
+      <div class="card-row"><b>操作</b>　テキストクリップを右クリック →「属性をコピー」→ 別のクリップに右クリック →「属性をペースト」</div>
+      <div class="card-row"><b>効果</b>　フォント・色・サイズ・シャドウ・ストロークを一括コピー。毎回ゼロから設定不要</div>
+      <div class="card-row"><b>活用場面</b>　強調キャプションを1つ作ったら残りはコピペで量産できる</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head" style="background:#FFA020;">プリセットの活用</div>
+    <div class="card-body">
+      <div class="card-row"><b>場所</b>　テキスト → 自分の素材 → 共有スペース → プリセット</div>
+      <div class="card-row"><b>使い方</b>　キャプション・バナー・オノマトペ・強調テキストのプリセットが保存済み。ワンクリックで呼び出し可能</div>
+      <div class="card-row"><b>注意</b>　プリセットを呼び出した後テキスト内容だけ書き換えればスタイルはそのまま使える</div>
+    </div>
+  </div>
+</div>
+
+<!-- CapCut全般のコツ -->
+<div class="sec">
+  <div class="sec-title">⚡ CapCut 全般のコツ</div>
+
+  <div class="card">
+    <div class="card-head" style="background:#FF1E6D;">① プロキシをオンにする（最重要）</div>
+    <div class="card-body">
+      <div class="card-row"><b>設定場所</b>　設定 → パフォーマンス → プロキシをオン</div>
+      <div class="card-row"><b>効果</b>　4K素材を低解像度で処理するため再生・編集がスムーズになる</div>
+      <div class="card-row"><b>安心ポイント</b>　プロキシはあくまで作業用。大元の4K解像度は変わらない</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="background:#FFA020;">② キーボードショートカット</div>
+    <div class="card-body">
+      <div class="card-row"><b>スペース</b>　再生 / 停止</div>
+      <div class="card-row"><b>← / →</b>　1フレーム移動</div>
+      <div class="card-row"><b>B</b>　カーソル位置でクリップを分割</div>
+      <div class="card-row"><b>Delete / Backspace</b>　選択クリップを削除</div>
+      <div class="card-row"><b>Cmd+Z / Ctrl+Z</b>　取り消し</div>
+      <div class="card-row"><b>Cmd+C → Cmd+V</b>　コピー＆ペースト</div>
+      <div class="card-row"><b>Cmd+A / Ctrl+A</b>　全クリップを選択</div>
+      <div class="card-row"><b>+/-（またはホイール）</b>　タイムラインのズームイン・アウト</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="background:#00C878;">③ タイムラインの効率化</div>
+    <div class="card-body">
+      <div class="card-row"><b>磁石モード（スナップ）</b>　クリップ同士がピタッとくっつく機能。隙間なくつなぐ時に便利</div>
+      <div class="card-row"><b>複数選択</b>　Shift+クリックで複数クリップを選択 → 一括移動・削除が可能</div>
+      <div class="card-row"><b>トラックの高さ調整</b>　タイムライン左端でトラックの高さを変えると作業しやすくなる</div>
+      <div class="card-row"><b>プレビュー解像度を下げる</b>　動作が重い時はプレビューの解像度を下げると快適になる</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="background:#00C878;">④ その他の時短テク</div>
+    <div class="card-body">
+      <div class="card-row"><b>ドラフト複製</b>　プロジェクトを複製してからトライアル編集すると、元を壊さず試せる</div>
+      <div class="card-row"><b>Slackで質問</b>　迷ったことや確認したいことはSlackでAKIRAに連絡してOK。判断が難しいバナー内容なども気軽に聞いてください</div>
+    </div>
+  </div>
+
+</div>
+</div><!-- /tab-tips -->
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+</script>
+
+</body>
+</html>
